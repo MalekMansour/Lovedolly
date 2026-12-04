@@ -20,8 +20,6 @@ from PyQt6.QtWidgets import (QAbstractButton, QApplication, QDialog, QFileDialog
 import core
 import updater
 
-# ----------------------------------------------------------------- look
-
 BG = "#17111c"
 SURFACE = "#201726"
 CARD = "#2a1f33"
@@ -155,19 +153,7 @@ def shadow(w: QWidget, blur: int = 30, alpha: int = 90) -> None:
     eff.setBlurRadius(blur)
     eff.setOffset(0, 6)
     eff.setColor(QColor(0, 0, 0, alpha))
-    w.setGraphicsEffect(eff)
 
-
-def clear_layout(layout) -> None:
-    while layout.count():
-        item = layout.takeAt(0)
-        if item.widget():
-            item.widget().deleteLater()
-        elif item.layout():
-            clear_layout(item.layout())
-
-
-# ----------------------------------------------------------------- widgets
 
 class Toggle(QAbstractButton):
     """An animated on/off switch."""
