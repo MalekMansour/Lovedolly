@@ -153,7 +153,16 @@ def shadow(w: QWidget, blur: int = 30, alpha: int = 90) -> None:
     eff.setBlurRadius(blur)
     eff.setOffset(0, 6)
     eff.setColor(QColor(0, 0, 0, alpha))
+    w.setGraphicsEffect(eff)
 
+
+def clear_layout(layout) -> None:
+    while layout.count():
+        item = layout.takeAt(0)
+        if item.widget():
+            item.widget().deleteLater()
+        elif item.layout():
+            clear_layout(item.layout())
 
 class Toggle(QAbstractButton):
     """An animated on/off switch."""
