@@ -101,6 +101,33 @@ QSlider::handle:horizontal {{ background: white; width: 18px; height: 18px; marg
 """
 
 
+def make_icon() -> QIcon:
+    """Pink-to-lilac rounded square with a white heart."""
+    size = 256
+    pm = QPixmap(size, size)
+    pm.fill(Qt.GlobalColor.transparent)
+    p = QPainter(pm)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    g = QLinearGradient(0, 0, size, size)
+    g.setColorAt(0, QColor(PINK))
+    g.setColorAt(1, QColor(LILAC))
+    p.setBrush(QBrush(g))
+    p.setPen(Qt.PenStyle.NoPen)
+    p.drawRoundedRect(QRectF(8, 8, size - 16, size - 16), 60, 60)
+    heart = QPainterPath()
+    cx, top = size / 2, size * 0.36
+    heart.moveTo(cx, size * 0.78)
+    heart.cubicTo(size * 0.12, size * 0.52, size * 0.18, size * 0.2, cx, top)
+    heart.cubicTo(size * 0.82, size * 0.2, size * 0.88, size * 0.52, cx, size * 0.78)
+    p.setBrush(QColor("white"))
+    p.drawPath(heart)
+    p.setBrush(QColor(255, 255, 255, 200))
+    p.drawEllipse(QRectF(size * 0.70, size * 0.17, 22, 22))
+    p.drawEllipse(QRectF(size * 0.80, size * 0.30, 12, 12))
+    p.end()
+    return QIcon(pm)
+
+
 def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
     w = QLabel(text)
     if name:
