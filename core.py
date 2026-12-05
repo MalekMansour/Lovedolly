@@ -97,6 +97,15 @@ def write_json(path: Path, data) -> None:
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, path)
 
+@dataclass
+class CheatDef:
+    key: str
+    label: str
+    desc: str
+    kind: str = "toggle"          # "toggle" or "minutes"
+    default: float | bool = False
+    minimum: int = 0
+    maximum: int = 0
 
 
 @dataclass
