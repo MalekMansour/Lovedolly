@@ -51,9 +51,6 @@ def data_dir() -> Path:
         return Path(env)
     return Path(os.environ.get("LOCALAPPDATA", Path.home())) / APP_NAME
 
-
-# ----------------------------------------------------------------- lenient JSON
-
 def loads_lenient(text: str):
     """Parse JSON that may have a BOM, // or /* */ comments and trailing commas (common in mod manifests)."""
     text = text.lstrip("\ufeff")
@@ -100,18 +97,6 @@ def write_json(path: Path, data) -> None:
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, path)
 
-
-# ----------------------------------------------------------------- games
-
-@dataclass
-class CheatDef:
-    key: str
-    label: str
-    desc: str
-    kind: str = "toggle"          # "toggle" or "minutes"
-    default: float | bool = False
-    minimum: int = 0
-    maximum: int = 0
 
 
 @dataclass
