@@ -1,27 +1,4 @@
-"""
-Lovedolly-Setup.exe: a one-file installer you can send to anyone.
-The whole built app folder is packed inside it (see build_app.py --setup); it installs for the
-current user only, so no admin prompt.
-"""
 
-from __future__ import annotations
-
-import os
-import subprocess
-import sys
-import threading
-import tkinter as tk
-from pathlib import Path
-from tkinter import ttk
-
-import setup_core
-
-BG, CARD, BORDER = "#17111c", "#2a1f33", "#3c2c47"
-PINK, PINK_DARK, TEXT, MUTED = "#ff79b0", "#e0609a", "#f7eaf3", "#a892a6"
-
-
-def payload() -> Path:
-    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent / "dist"))
     return base / "app"
 
 
