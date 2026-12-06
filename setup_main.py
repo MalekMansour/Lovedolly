@@ -1,4 +1,27 @@
+"""
+Lovedolly-Setup.exe: a one-file installer you can send to anyone.
+The whole built app folder is packed inside it (see build_app.py --setup); it installs for the
+current user only, so no admin prompt.
+"""
 
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import threading
+import tkinter as tk
+from pathlib import Path
+from tkinter import ttk
+
+import setup_core
+
+BG, CARD, BORDER = "#17111c", "#2a1f33", "#3c2c47"
+PINK, PINK_DARK, TEXT, MUTED = "#ff79b0", "#e0609a", "#f7eaf3", "#a892a6"
+
+
+def payload() -> Path:
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent / "dist"))
     return base / "app"
 
 
@@ -59,6 +82,31 @@ class Setup(tk.Tk):
     def work(self) -> None:
         try:
             self.exe = setup_core.install(payload(), self.progress)
+        except Exception as e:  # show it instead of dying silently
+            self.after(0, lambda: self.failed(e))
+            return
+        self.after(0, self.finished)
+
+    def failed(self, e: Exception) -> None:
+        self.bar.pack_forget()
+        self.status.configure(text=f"Install failed:\n{e}", fg=PINK)
+        self.button.configure(text="Try again", command=self.start)
+        self.button.pack(pady=(4, 0))
+
+    def finished(self) -> None:
+        if self.update_mode:
+            self.status.configure(text="Updated. Opening Lovedolly...")
+            self.after(600, self.launch)
+            return
+        self.bar.pack_forget()
+        self.status.configure(text="Lovedolly is installed.\nYou'll find it on your Desktop and in the Start Menu.")
+        self.button.configure(text="Open Lovedolly", command=self.launch)
+        self.button.pack(pady=(4, 0))
+
+    def launch(self) -> None:
+        if self.exe:
+            subprocess.Popen([str(self.exe)], cwd=str(self.exe.parent), close_fds=True)
+        self.destroy()
 
 
 if __name__ == "__main__":
