@@ -55,17 +55,6 @@ QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::su
 #warn {{ color: {AMBER}; font-size: 12px; }}
 #ok {{ color: {GREEN}; font-size: 12px; }}
 
-#card {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
-#card:hover {{ background: {CARD_HOVER}; border-color: #5a4268; }}
-#panel {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
-#row {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 12px; }}
-#row[off="true"] {{ background: #231a2a; }}
-#missingBox {{ background: #2e2420; border: 1px solid #6b5332; border-radius: 14px; }}
-#ghostCard {{ background: transparent; border: 2px dashed {BORDER}; border-radius: 16px; }}
-#ghostCard:hover {{ border-color: {PINK}; }}
-#hero {{ border-radius: 18px; border: 1px solid {BORDER};
-         background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b2140, stop:1 #2a2244); }}
-
 QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
               padding: 8px 16px; font-size: 13px; font-weight: 600; }}
 QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
