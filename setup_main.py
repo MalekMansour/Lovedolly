@@ -28,7 +28,7 @@ def payload() -> Path:
 class Setup(tk.Tk):
     def __init__(self, update_mode: bool = False) -> None:
         self.update_mode = update_mode
-        try:  # sharp text on scaled displays instead of Windows' blurry stretching
+        try: 
             import ctypes
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except Exception:
@@ -82,35 +82,12 @@ class Setup(tk.Tk):
     def work(self) -> None:
         try:
             self.exe = setup_core.install(payload(), self.progress)
-        except Exception as e:  # show it instead of dying silently
+        except Exception as e: 
             self.after(0, lambda: self.failed(e))
             return
-        self.after(0, self.finished)
-
-    def failed(self, e: Exception) -> None:
-        self.bar.pack_forget()
-        self.status.configure(text=f"Install failed:\n{e}", fg=PINK)
-        self.button.configure(text="Try again", command=self.start)
-        self.button.pack(pady=(4, 0))
-
-    def finished(self) -> None:
-        if self.update_mode:
-            self.status.configure(text="Updated. Opening Lovedolly...")
-            self.after(600, self.launch)
-            return
-        self.bar.pack_forget()
-        self.status.configure(text="Lovedolly is installed.\nYou'll find it on your Desktop and in the Start Menu.")
-        self.button.configure(text="Open Lovedolly", command=self.launch)
-        self.button.pack(pady=(4, 0))
-
-    def launch(self) -> None:
-        if self.exe:
-            subprocess.Popen([str(self.exe)], cwd=str(self.exe.parent), close_fds=True)
-        self.destroy()
-
 
 if __name__ == "__main__":
-    if "--silent" in sys.argv:  # install with no window
+    if "--silent" in sys.argv:  
         setup_core.install(payload())
     else:
         Setup(update_mode="--update" in sys.argv).mainloop()
