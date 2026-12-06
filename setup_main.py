@@ -65,10 +65,10 @@ class Setup(tk.Tk):
         self.button.pack(pady=(4, 0))
         tk.Label(self, text="Copyright 2026 Mingo Games", bg=BG, fg=MUTED,
                  font=("Segoe UI", 7)).place(relx=1.0, rely=1.0, x=-8, y=-6, anchor="se")
-        if update_mode:  # started by Lovedolly's Update button: no clicks needed
+        if update_mode:
             self.title(f"Updating Lovedolly to {setup_core.VERSION}")
             self.status.configure(text=f"Updating Lovedolly to {setup_core.VERSION}...")
-            self.after(1200, self.start)  # give the old Lovedolly a moment to close
+            self.after(1200, self.start)
 
     def start(self) -> None:
         self.status.configure(fg=MUTED)
@@ -85,6 +85,29 @@ class Setup(tk.Tk):
         except Exception as e: 
             self.after(0, lambda: self.failed(e))
             return
+        self.after(0, self.finished)
+
+    def failed(self, e: Exception) -> None:
+        self.bar.pack_forget()
+        self.status.configure(text=f"Install failed:\n{e}", fg=PINK)
+        self.button.configure(text="Try again", command=self.start)
+        self.button.pack(pady=(4, 0))
+
+    def finished(self) -> None:
+        if self.update_mode:
+            self.status.configure(text="Updated. Opening Lovedolly...")
+            self.after(600, self.launch)
+            return
+        self.bar.pack_forget()
+        self.status.configure(text="Lovedolly is installed.\nYou'll find it on your Desktop and in the Start Menu.")
+        self.button.configure(text="Open Lovedolly", command=self.launch)
+        self.button.pack(pady=(4, 0))
+
+    def launch(self) -> None:
+        if self.exe:
+            subprocess.Popen([str(self.exe)], cwd=str(self.exe.parent), close_fds=True)
+        self.destroy()
+
 
 if __name__ == "__main__":
     if "--silent" in sys.argv:  
