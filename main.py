@@ -55,6 +55,17 @@ QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::su
 #warn {{ color: {AMBER}; font-size: 12px; }}
 #ok {{ color: {GREEN}; font-size: 12px; }}
 
+#card {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
+#card:hover {{ background: {CARD_HOVER}; border-color: #5a4268; }}
+#panel {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
+#row {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 12px; }}
+#row[off="true"] {{ background: #231a2a; }}
+#missingBox {{ background: #2e2420; border: 1px solid #6b5332; border-radius: 14px; }}
+#ghostCard {{ background: transparent; border: 2px dashed {BORDER}; border-radius: 16px; }}
+#ghostCard:hover {{ border-color: {PINK}; }}
+#hero {{ border-radius: 18px; border: 1px solid {BORDER};
+         background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b2140, stop:1 #2a2244); }}
+
 QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
               padding: 8px 16px; font-size: 13px; font-weight: 600; }}
 QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
@@ -99,7 +110,29 @@ def make_icon() -> QIcon:
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
     g = QLinearGradient(0, 0, size, size)
     g.setColorAt(0, QColor(PINK))
+    g.setColorAt(1, QColor(LILAC))
+    p.setBrush(QBrush(g))
+    p.setPen(Qt.PenStyle.NoPen)
+    p.drawRoundedRect(QRectF(8, 8, size - 16, size - 16), 60, 60)
+    heart = QPainterPath()
+    cx, top = size / 2, size * 0.36
+    heart.moveTo(cx, size * 0.78)
+    heart.cubicTo(size * 0.12, size * 0.52, size * 0.18, size * 0.2, cx, top)
+    heart.cubicTo(size * 0.82, size * 0.2, size * 0.88, size * 0.52, cx, size * 0.78)
+    p.setBrush(QColor("white"))
+    p.drawPath(heart)
+    p.setBrush(QColor(255, 255, 255, 200))
+    p.drawEllipse(QRectF(size * 0.70, size * 0.17, 22, 22))
+    p.drawEllipse(QRectF(size * 0.80, size * 0.30, 12, 12))
+    p.end()
+    return QIcon(pm)
 
+
+def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
+    w = QLabel(text)
+    if name:
+        w.setObjectName(name)
+    w.setWordWrap(wrap)
     return w
 
 
