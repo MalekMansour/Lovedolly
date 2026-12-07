@@ -28,7 +28,7 @@ def payload() -> Path:
 class Setup(tk.Tk):
     def __init__(self, update_mode: bool = False) -> None:
         self.update_mode = update_mode
-        try: 
+        try:  # sharp text on scaled displays instead of Windows' blurry stretching
             import ctypes
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except Exception:
@@ -65,10 +65,10 @@ class Setup(tk.Tk):
         self.button.pack(pady=(4, 0))
         tk.Label(self, text="Copyright 2026 Mingo Games", bg=BG, fg=MUTED,
                  font=("Segoe UI", 7)).place(relx=1.0, rely=1.0, x=-8, y=-6, anchor="se")
-        if update_mode:
+        if update_mode:  # started by Lovedolly's Update button: no clicks needed
             self.title(f"Updating Lovedolly to {setup_core.VERSION}")
             self.status.configure(text=f"Updating Lovedolly to {setup_core.VERSION}...")
-            self.after(1200, self.start)
+            self.after(1200, self.start)  # give the old Lovedolly a moment to close
 
     def start(self) -> None:
         self.status.configure(fg=MUTED)
@@ -82,7 +82,7 @@ class Setup(tk.Tk):
     def work(self) -> None:
         try:
             self.exe = setup_core.install(payload(), self.progress)
-        except Exception as e: 
+        except Exception as e:  # show it instead of dying silently
             self.after(0, lambda: self.failed(e))
             return
         self.after(0, self.finished)
@@ -110,7 +110,7 @@ class Setup(tk.Tk):
 
 
 if __name__ == "__main__":
-    if "--silent" in sys.argv:  
+    if "--silent" in sys.argv:  # install with no window
         setup_core.install(payload())
     else:
         Setup(update_mode="--update" in sys.argv).mainloop()
