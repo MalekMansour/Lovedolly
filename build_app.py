@@ -5,8 +5,8 @@ Builds Lovedolly into a normal Windows app and installs it.
     python build_app.py --no-install   only build (result in dist/)
     python build_app.py --setup        also make dist/Lovedolly-Setup.exe, one file to send to anyone
     python build_app.py --publish --notes "what changed"
-                                       bump the version, build, install here, and put the update in the
-                                       shared OneDrive folder; installed copies offer an Update button
+                                       bump the version, build, install here; then upload ModManager\\Lovedolly-Setup.exe
+                                       to Dropbox over the old one and installed copies offer an Update button
 
 Installed app:   %LOCALAPPDATA%\\Programs\\Lovedolly   (Start Menu + Desktop shortcuts)
 Profiles + mods: %LOCALAPPDATA%\\Lovedolly
@@ -70,8 +70,13 @@ def build() -> Path:
     return DIST / APP_NAME
 
 
-def build_setup(app: Path) -> Path:
-    """Packs the built app into one shareable file: dist/Lovedolly-Setup.exe."""
+def current_version() -> str:
+    return re.search(r'^VERSION = "([^"]+)"', (HERE / "setup_core.py").read_text("utf-8"), re.M).group(1)
+
+
+def build_setup(app: Path, notes: str = "") -> Path:
+    """Packs the built app into one shareable file: dist/Lovedolly-Setup.exe, stamped with its version
+    on the end so installed copies can see it's newer by reading just the last 512 bytes."""
     cmd = [
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--onefile",
         "--name", f"{APP_NAME}-Setup", "--icon", str(ICON),
@@ -82,11 +87,17 @@ def build_setup(app: Path) -> Path:
         str(HERE / "setup_main.py"),
     ]
     subprocess.run(cmd, check=True, cwd=HERE)
-    return DIST / f"{APP_NAME}-Setup.exe"
+    out = DIST / f"{APP_NAME}-Setup.exe"
+    sys.path.insert(0, str(HERE))
+    from updater import make_trailer
+    data = out.read_bytes()
+    out.write_bytes(data + make_trailer(data, current_version(), notes))
+    return out
 
 
+# The shared copy of Lovedolly-Setup.exe that installed apps check for updates (a Dropbox or OneDrive link,
+# or a version.json link). Kept in ModManager\publish.json and baked into every build.
 PUBLISH_CONFIG = HERE.parent / "publish.json"
-DEFAULT_UPDATES_FOLDER = Path(os.environ.get("OneDrive", Path.home() / "OneDrive")) / "Lovedolly Updates"
 
 
 def publish_config() -> dict:
@@ -94,17 +105,15 @@ def publish_config() -> dict:
         cfg = json.loads(PUBLISH_CONFIG.read_text("utf-8"))
     except (OSError, ValueError):
         cfg = {}
-    cfg.setdefault("folder", str(DEFAULT_UPDATES_FOLDER))
-    cfg.setdefault("feed_link", "")
-    cfg.setdefault("setup_link", "")
+    cfg = {"update_link": cfg.get("update_link") or cfg.get("setup_link") or cfg.get("feed_link") or ""}
     PUBLISH_CONFIG.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
     return cfg
 
 
 def write_update_feed() -> None:
-    """Bakes the version.json share link into the app, so installed copies know where to look."""
+    """Bakes the update link into the app, so installed copies know where to look."""
     (HERE / "resources" / "update.json").write_text(
-        json.dumps({"feed": publish_config()["feed_link"]}, indent=2), encoding="utf-8")
+        json.dumps({"feed": publish_config()["update_link"]}, indent=2), encoding="utf-8")
 
 
 def bump_version(new: str | None = None) -> str:
@@ -119,46 +128,24 @@ def bump_version(new: str | None = None) -> str:
     return new
 
 
-def publish(setup_exe: Path, version: str, notes: str) -> None:
-    """Puts the new setup + version.json in the shared OneDrive folder; installed copies pick it up."""
-    cfg = publish_config()
-    folder = Path(cfg["folder"])
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "Lovedolly-Setup.exe"
-    # overwrite in place so OneDrive keeps the same file and the same share link
-    with open(setup_exe, "rb") as src, open(target, "r+b" if target.exists() else "wb") as dst:
-        shutil.copyfileobj(src, dst, 1 << 20)
-        dst.truncate()
-    data = setup_exe.read_bytes()
-    info = {"version": version, "url": cfg["setup_link"], "sha256": hashlib.sha256(data).hexdigest(),
-            "size": len(data), "notes": notes}
-    if not cfg["setup_link"]:
-        print(f"\nCopied to {target}, but publish.json has no setup_link yet, so nobody gets it.\n"
-              "Share that file in OneDrive (Anyone with the link), paste the link into publish.json, run again.")
-        return
-    feed = folder / "version.json"
-    with open(feed, "r+" if feed.exists() else "w", encoding="utf-8") as f:
-        f.write(json.dumps(info, indent=2))
-        f.truncate()
-    print(f"\nPublished Lovedolly {version} to {folder}\nInstalled copies will offer it once OneDrive finishes uploading.")
-
-
 if __name__ == "__main__":
     publishing = "--publish" in sys.argv
+    notes = sys.argv[sys.argv.index("--notes") + 1] if "--notes" in sys.argv else ""
     if publishing:
-        notes = sys.argv[sys.argv.index("--notes") + 1] if "--notes" in sys.argv else ""
         version = bump_version(sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else None)
         print(f"Building Lovedolly {version}")
     write_update_feed()
     out = build()
     print(f"\nBuilt: {out}")
-    setup_exe = build_setup(out) if ("--setup" in sys.argv or publishing) else None
+    setup_exe = build_setup(out, notes) if ("--setup" in sys.argv or publishing) else None
     if setup_exe:
-        print(f"Shareable installer: {setup_exe}")
-        shutil.copy2(setup_exe, HERE.parent / setup_exe.name)
+        shared = HERE.parent / setup_exe.name
+        shutil.copy2(setup_exe, shared)
+        print(f"Shareable installer: {shared}")
     if "--no-install" not in sys.argv:
         import setup_core
         exe = setup_core.install(out)
         print(f"Installed: {exe}\nShortcuts added to the Start Menu and Desktop.")
     if publishing:
-        publish(setup_exe, version, notes)
+        print(f"\nLovedolly {version} is ready. Upload {HERE.parent / setup_exe.name} to Dropbox over the old "
+              "Lovedolly-Setup.exe (same name, same folder) and everyone gets an Update button.")
