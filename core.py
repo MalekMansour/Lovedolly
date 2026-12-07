@@ -51,6 +51,9 @@ def data_dir() -> Path:
         return Path(env)
     return Path(os.environ.get("LOCALAPPDATA", Path.home())) / APP_NAME
 
+
+# ----------------------------------------------------------------- lenient JSON
+
 def loads_lenient(text: str):
     """Parse JSON that may have a BOM, // or /* */ comments and trailing commas (common in mod manifests)."""
     text = text.lstrip("\ufeff")
@@ -96,6 +99,9 @@ def write_json(path: Path, data) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, path)
+
+
+# ----------------------------------------------------------------- games
 
 @dataclass
 class CheatDef:
@@ -212,6 +218,8 @@ def loader_version(game: GameDef, game_path: Path | None) -> str | None:
         return "installed"
 
 
+# ----------------------------------------------------------------- installing SMAPI
+
 SMAPI_RELEASES_API = "https://api.github.com/repos/Pathoschild/SMAPI/releases/latest"
 _SMAPI_ASSET = re.compile(r"^SMAPI-[\d.]+-installer\.zip$")
 _SMAPI_HOSTS = ("https://github.com/", "https://objects.githubusercontent.com/",
@@ -286,6 +294,7 @@ def install_smapi(game: GameDef, game_path: Path, runner=None, downloader=None) 
             zf.extractall(dest)
         exe = find_smapi_installer(dest)
         cmd = [str(exe), "--install", "--game-path", str(game_path), "--no-prompt"]
+        # its own console window shows the progress; nothing waits for input thanks to --no-prompt
         run = runner or (_run_elevated if not _writable(game_path) else
                          (lambda c, cwd: subprocess.run(c, cwd=cwd, timeout=600,
                                                         creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0)).returncode))
@@ -296,6 +305,9 @@ def install_smapi(game: GameDef, game_path: Path, runner=None, downloader=None) 
     if not (game_path / game.loader_exe).exists():
         raise RuntimeError(f"SMAPI's installer finished but {game.loader_exe} isn't in the game folder.")
     return version
+
+
+# ----------------------------------------------------------------- mods
 
 def _version_str(v) -> str:
     if isinstance(v, dict):
@@ -473,6 +485,9 @@ class Library:
         if mod and mod.folder.parent == self.root:
             shutil.rmtree(mod.folder)
         self.refresh()
+
+
+# ----------------------------------------------------------------- profiles
 
 class Profile:
     def __init__(self, game: GameDef, folder: Path, data: dict) -> None:
