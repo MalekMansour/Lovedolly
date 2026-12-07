@@ -17,7 +17,7 @@ from pathlib import Path
 
 APP_NAME = "Lovedolly"
 DISPLAY_NAME = "Lovedolly Mod Manager"
-VERSION = "1.0.2"
+VERSION = "1.0.4"
 PUBLISHER = "Mingo Games"
 
 LOCAL = Path(os.environ.get("LOCALAPPDATA", Path.home()))
