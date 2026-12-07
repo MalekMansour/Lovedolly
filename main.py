@@ -20,6 +20,8 @@ from PyQt6.QtWidgets import (QAbstractButton, QApplication, QDialog, QFileDialog
 import core
 import updater
 
+# ----------------------------------------------------------------- look
+
 BG = "#17111c"
 SURFACE = "#201726"
 CARD = "#2a1f33"
@@ -163,6 +165,9 @@ def clear_layout(layout) -> None:
             item.widget().deleteLater()
         elif item.layout():
             clear_layout(item.layout())
+
+
+# ----------------------------------------------------------------- widgets
 
 class Toggle(QAbstractButton):
     """An animated on/off switch."""
