@@ -41,31 +41,6 @@ def build_cheats_mod() -> None:
         subprocess.run(["dotnet", "build", "-c", "Release", "--nologo", "-v", "q"], check=True, cwd=project)
 
 
-def make_ico() -> None:
-    from PyQt6.QtWidgets import QApplication
-    sys.path.insert(0, str(HERE))
-    app = QApplication.instance() or QApplication([])
-    import main  # noqa: E402  (draws the same icon the window uses)
-    BUILD.mkdir(exist_ok=True)
-    png = BUILD / "app.png"
-    main.make_icon().pixmap(256, 256).save(str(png))
-    from PIL import Image
-    Image.open(png).convert("RGBA").save(ICON, sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64),
-                                                      (128, 128), (256, 256)])
-    del app
-
-
-def build() -> Path:
-    build_cheats_mod()
-    make_ico()
-    cmd = [
-        sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed",
-        "--name", APP_NAME, "--icon", str(ICON),
-        "--distpath", str(DIST), "--workpath", str(BUILD / "pyi"), "--specpath", str(BUILD),
-        "--exclude-module", "tkinter",
-        "--add-data", f"{HERE / 'resources'}{os.pathsep}resources",
-        str(HERE / "main.py"),
-    ]
     subprocess.run(cmd, check=True, cwd=HERE)
     return DIST / APP_NAME
 
