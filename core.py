@@ -98,25 +98,7 @@ def write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
 
-
-# ----------------------------------------------------------------- games
-
-@dataclass
-class CheatDef:
-    key: str
-    label: str
-    desc: str
-    kind: str = "toggle"          # "toggle" or "minutes"
-    default: float | bool = False
-    minimum: int = 0
-    maximum: int = 0
-
-
-@dataclass
-class GameDef:
-    id: str
     name: str
     steam_folder: str
     game_exe: str
