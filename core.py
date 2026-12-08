@@ -13,6 +13,22 @@ Stardew is started through SMAPI with --mods-path pointing at the profile's Mods
 so the game's own Mods folder is never touched.
 """
 
+from __future__ import annotations
+
+import base64
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+import zipfile
+import zlib
+from dataclasses import dataclass, field
+from pathlib import Path
 
 APP_NAME = "Lovedolly"
 LINK_PREFIX = "lovedolly://p/"
@@ -755,8 +771,6 @@ class Profiles:
                                             "nsfw": parsed.get("nsfw", {})})
 
 
-# ----------------------------------------------------------------- launching
-
 def launch(game: GameDef, game_path: Path, profile: Profile, library: Library) -> subprocess.Popen:
     problems = profile.sync(library)
     if any("missing from Lovedolly" in p for p in problems):
@@ -766,8 +780,6 @@ def launch(game: GameDef, game_path: Path, profile: Profile, library: Library) -
         raise RuntimeError(f"{game.loader_name} isn't installed in {game_path}.")
     return subprocess.Popen([str(exe), "--mods-path", str(profile.mods_dir)], cwd=str(game_path))
 
-
-# ----------------------------------------------------------------- link protocol
 
 def register_protocol(exe: Path) -> None:
     """Make lovedolly:// links open this app (per-user, no admin needed)."""
