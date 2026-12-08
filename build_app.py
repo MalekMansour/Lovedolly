@@ -128,3 +128,24 @@ def bump_version(new: str | None = None) -> str:
     return new
 
 
+if __name__ == "__main__":
+    publishing = "--publish" in sys.argv
+    notes = sys.argv[sys.argv.index("--notes") + 1] if "--notes" in sys.argv else ""
+    if publishing:
+        version = bump_version(sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else None)
+        print(f"Building Lovedolly {version}")
+    write_update_feed()
+    out = build()
+    print(f"\nBuilt: {out}")
+    setup_exe = build_setup(out, notes) if ("--setup" in sys.argv or publishing) else None
+    if setup_exe:
+        shared = HERE.parent / setup_exe.name
+        shutil.copy2(setup_exe, shared)
+        print(f"Shareable installer: {shared}")
+    if "--no-install" not in sys.argv:
+        import setup_core
+        exe = setup_core.install(out)
+        print(f"Installed: {exe}\nShortcuts added to the Start Menu and Desktop.")
+    if publishing:
+        print(f"\nLovedolly {version} is ready. Upload {HERE.parent / setup_exe.name} to Dropbox over the old "
+              "Lovedolly-Setup.exe (same name, same folder) and everyone gets an Update button.")
