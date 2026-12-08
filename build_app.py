@@ -107,7 +107,25 @@ def publish_config() -> dict:
         cfg = {}
     cfg = {"update_link": cfg.get("update_link") or cfg.get("setup_link") or cfg.get("feed_link") or ""}
     PUBLISH_CONFIG.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-    return cf
+    return cfg
+
+
+def write_update_feed() -> None:
+    """Bakes the update link into the app, so installed copies know where to look."""
+    (HERE / "resources" / "update.json").write_text(
+        json.dumps({"feed": publish_config()["update_link"]}, indent=2), encoding="utf-8")
+
+
+def bump_version(new: str | None = None) -> str:
+    src = HERE / "setup_core.py"
+    text = src.read_text("utf-8")
+    old = re.search(r'^VERSION = "([^"]+)"', text, re.M).group(1)
+    if not new:
+        parts = [int(p) for p in old.split(".")]
+        parts[-1] += 1
+        new = ".".join(map(str, parts))
+    src.write_text(text.replace(f'VERSION = "{old}"', f'VERSION = "{new}"', 1), encoding="utf-8")
+    return new
 
 
 if __name__ == "__main__":
