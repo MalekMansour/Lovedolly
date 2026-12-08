@@ -55,6 +55,21 @@ def make_ico() -> None:
     del app
 
 
+def build() -> Path:
+    build_cheats_mod()
+    make_ico()
+    cmd = [
+        sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed",
+        "--name", APP_NAME, "--icon", str(ICON),
+        "--distpath", str(DIST), "--workpath", str(BUILD / "pyi"), "--specpath", str(BUILD),
+        "--exclude-module", "tkinter",
+        "--add-data", f"{HERE / 'resources'}{os.pathsep}resources",
+        str(HERE / "main.py"),
+    ]
+    subprocess.run(cmd, check=True, cwd=HERE)
+    return DIST / APP_NAME
+
+
 def current_version() -> str:
     return re.search(r'^VERSION = "([^"]+)"', (HERE / "setup_core.py").read_text("utf-8"), re.M).group(1)
 
