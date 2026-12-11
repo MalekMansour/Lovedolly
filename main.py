@@ -138,17 +138,6 @@ def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
     return w
 
 
-def button(text: str, name: str = "", on_click=None, tip: str = "") -> QPushButton:
-    b = QPushButton(text)
-    if name:
-        b.setObjectName(name)
-    b.setCursor(Qt.CursorShape.PointingHandCursor)
-    if on_click:
-        b.clicked.connect(on_click)
-    if tip:
-        b.setToolTip(tip)
-    return b
-
 
 def shadow(w: QWidget, blur: int = 30, alpha: int = 90) -> None:
     eff = QGraphicsDropShadowEffect(w)
