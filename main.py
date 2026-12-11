@@ -129,6 +129,15 @@ def make_icon() -> QIcon:
     p.end()
     return QIcon(pm)
 
+
+def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
+    w = QLabel(text)
+    if name:
+        w.setObjectName(name)
+    w.setWordWrap(wrap)
+    return w
+
+
 def button(text: str, name: str = "", on_click=None, tip: str = "") -> QPushButton:
     b = QPushButton(text)
     if name:
@@ -139,6 +148,15 @@ def button(text: str, name: str = "", on_click=None, tip: str = "") -> QPushButt
     if tip:
         b.setToolTip(tip)
     return b
+
+
+def shadow(w: QWidget, blur: int = 30, alpha: int = 90) -> None:
+    eff = QGraphicsDropShadowEffect(w)
+    eff.setBlurRadius(blur)
+    eff.setOffset(0, 6)
+    eff.setColor(QColor(0, 0, 0, alpha))
+    w.setGraphicsEffect(eff)
+
 
 def clear_layout(layout) -> None:
     while layout.count():
