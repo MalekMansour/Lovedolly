@@ -45,7 +45,62 @@ QScrollBar::handle:vertical {{ background: {BORDER}; border-radius: 3px; min-hei
 QScrollBar::handle:vertical:hover {{ background: #594466; }}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ height: 0; background: none; }}
 
+#topbar {{ background: {SURFACE}; border-bottom: 1px solid {BORDER}; }}
+#brand {{ font-size: 19px; font-weight: 700; color: {TEXT}; }}
+#crumb {{ font-size: 14px; color: {MUTED}; }}
+#updateBar {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3b2140, stop:1 #2a2244);
+              border-bottom: 1px solid {BORDER}; }}
+#h1 {{ font-size: 28px; font-weight: 700; }}
+#h2 {{ font-size: 17px; font-weight: 650; }}
+#muted {{ color: {MUTED}; font-size: 13px; }}
+#small {{ color: {MUTED}; font-size: 12px; }}
+#warn {{ color: {AMBER}; font-size: 12px; }}
+#ok {{ color: {GREEN}; font-size: 12px; }}
 
+#card {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
+#card:hover {{ background: {CARD_HOVER}; border-color: #5a4268; }}
+#panel {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
+#row {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 12px; }}
+#row[off="true"] {{ background: #231a2a; }}
+#missingBox {{ background: #2e2420; border: 1px solid #6b5332; border-radius: 14px; }}
+#ghostCard {{ background: transparent; border: 2px dashed {BORDER}; border-radius: 16px; }}
+#ghostCard:hover {{ border-color: {PINK}; }}
+#hero {{ border-radius: 18px; border: 1px solid {BORDER};
+         background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b2140, stop:1 #2a2244); }}
+
+QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
+              padding: 8px 16px; font-size: 13px; font-weight: 600; }}
+QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
+QPushButton:pressed {{ background: #2b2033; }}
+QPushButton:disabled {{ color: #6f5f72; background: #241b2b; }}
+QPushButton#primary {{ border: none; color: #2a0f1d;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {PINK}, stop:1 {LILAC}); }}
+QPushButton#primary:hover {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff92c0, stop:1 #c9a8ff); }}
+QPushButton#primary:disabled {{ background: #4a3a55; color: #8e7d93; }}
+QPushButton#flat {{ background: transparent; border: none; color: {MUTED}; padding: 6px 10px; }}
+QPushButton#flat:hover {{ color: {TEXT}; background: {CARD_HOVER}; }}
+QPushButton#tab {{ background: transparent; border: none; border-radius: 10px; padding: 8px 18px;
+                   color: {MUTED}; font-size: 14px; }}
+QPushButton#tab:checked {{ background: {CARD_HOVER}; color: {TEXT}; }}
+QPushButton#posterBtn {{ background: rgba(23,17,28,150); border: 1px solid rgba(255,255,255,40);
+                         border-radius: 10px; padding: 4px 9px; font-size: 14px; }}
+QPushButton#posterBtn:hover {{ background: rgba(23,17,28,220); border-color: {PINK}; }}
+QPushButton#link {{ background: transparent; border: none; color: {PINK}; padding: 2px 4px; font-size: 12px; }}
+QPushButton#link:hover {{ color: #ffa6cb; text-decoration: underline; }}
+
+QLineEdit, QPlainTextEdit {{ background: {SURFACE}; border: 1px solid {BORDER}; border-radius: 10px;
+                             padding: 8px 12px; font-size: 13px; selection-background-color: {PINK_DARK}; }}
+QLineEdit:focus, QPlainTextEdit:focus {{ border-color: {PINK}; }}
+QMenu {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 10px; padding: 6px; }}
+QMenu::item {{ padding: 7px 18px; border-radius: 6px; }}
+QMenu::item:selected {{ background: {CARD_HOVER}; }}
+QMenu::separator {{ height: 1px; background: {BORDER}; margin: 4px 8px; }}
+QDialog, QMessageBox, QInputDialog {{ background: {SURFACE}; }}
+QSlider::groove:horizontal {{ height: 6px; background: #4a3a55; border-radius: 3px; }}
+QSlider::sub-page:horizontal {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {PINK}, stop:1 {LILAC});
+                                border-radius: 3px; }}
+QSlider::handle:horizontal {{ background: white; width: 18px; height: 18px; margin: -6px 0; border-radius: 9px; }}
+"""
 
 
 def make_icon() -> QIcon:
@@ -1441,10 +1496,6 @@ def main() -> int:
 
         conn.readyRead.connect(read)
 
-    server.newConnection.connect(incoming)
-    if link:
-        QTimer.singleShot(300, lambda: win.handle_link(link))
-    return app.exec()
 
 
 if __name__ == "__main__":
