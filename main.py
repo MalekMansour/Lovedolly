@@ -1496,6 +1496,10 @@ def main() -> int:
 
         conn.readyRead.connect(read)
 
+    server.newConnection.connect(incoming)
+    if link:
+        QTimer.singleShot(300, lambda: win.handle_link(link))
+    return app.exec()
 
 
 if __name__ == "__main__":
