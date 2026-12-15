@@ -63,6 +63,12 @@ def newer(remote: str, local: str = VERSION) -> bool:
     return parse_version(remote) > parse_version(local)
 
 
+def _get(url: str, timeout: int = 20):
+    return urllib.request.urlopen(urllib.request.Request(direct_url(url), headers=UA), timeout=timeout)
+
+
+TRAILER_SIZE = 512
+TRAILER_MARK = b"#LOVEDOLLY-UPDATE#"
 
 
 def make_trailer(setup_bytes: bytes, version: str, notes: str = "") -> bytes:
