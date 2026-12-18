@@ -112,12 +112,7 @@ def make_icon() -> QIcon:
     p.setBrush(QColor("white"))
     p.drawPath(heart)
     p.setBrush(QColor(255, 255, 255, 200))
-    p.drawEllipse(QRectF(size * 0.70, size * 0.17, 22, 22))
-    p.drawEllipse(QRectF(size * 0.80, size * 0.30, 12, 12))
-    p.end()
-    return QIcon(pm)
-
-
+ 
 def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
     w = QLabel(text)
     if name:
