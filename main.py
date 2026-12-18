@@ -156,21 +156,7 @@ class Toggle(QAbstractButton):
         self._anim.setEasingCurve(QEasingCurve.Type.OutCubic)
         self.toggled.connect(self._animate)
 
-    def _animate(self, on: bool) -> None:
-        self._anim.stop()
-        self._anim.setEndValue(1.0 if on else 0.0)
-        self._anim.start()
-
-    def set_quiet(self, on: bool) -> None:
-        self.blockSignals(True)
-        self.setChecked(on)
-        self.blockSignals(False)
-        self._offset = 1.0 if on else 0.0
-        self.update()
-
-
-    def paintEvent(self, _e) -> None:
-        p = QPainter(self)
+    
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         off, on = QColor("#4a3a55"), QColor(PINK)
         t = self._offset
