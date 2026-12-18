@@ -41,19 +41,7 @@ QMainWindow, #root {{ background: {BG}; }}
 QToolTip {{ background: {CARD}; color: {TEXT}; border: 1px solid {BORDER}; padding: 6px; border-radius: 6px; }}
 QScrollArea, QScrollArea > QWidget > QWidget {{ background: transparent; border: none; }}
 QScrollBar:vertical {{ background: transparent; width: 10px; margin: 4px; }}
-QScrollBar::handle:vertical {{ background: {BORDER}; border-radius: 3px; min-height: 30px; }}
-QScrollBar::handle:vertical:hover {{ background: #594466; }}
-QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ height: 0; background: none; }}
-
-#topbar {{ background: {SURFACE}; border-bottom: 1px solid {BORDER}; }}
-#brand {{ font-size: 19px; font-weight: 700; color: {TEXT}; }}
-#crumb {{ font-size: 14px; color: {MUTED}; }}
-#updateBar {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3b2140, stop:1 #2a2244);
-              border-bottom: 1px solid {BORDER}; }}
-#h1 {{ font-size: 28px; font-weight: 700; }}
-#h2 {{ font-size: 17px; font-weight: 650; }}
-#muted {{ color: {MUTED}; font-size: 13px; }}
-#small {{ color: {MUTED}; font-size: 12px; }}
+QScrollBar::handle:v
 #warn {{ color: {AMBER}; font-size: 12px; }}
 #ok {{ color: {GREEN}; font-size: 12px; }}
 
