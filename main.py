@@ -168,17 +168,6 @@ class Toggle(QAbstractButton):
         self._offset = 1.0 if on else 0.0
         self.update()
 
-    @pyqtProperty(float)
-    def offset(self) -> float:
-        return self._offset
-
-    @offset.setter
-    def offset(self, v: float) -> None:
-        self._offset = v
-        self.update()
-
-    def sizeHint(self) -> QSize:
-        return QSize(46, 26)
 
     def paintEvent(self, _e) -> None:
         p = QPainter(self)
