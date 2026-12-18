@@ -41,7 +41,19 @@ QMainWindow, #root {{ background: {BG}; }}
 QToolTip {{ background: {CARD}; color: {TEXT}; border: 1px solid {BORDER}; padding: 6px; border-radius: 6px; }}
 QScrollArea, QScrollArea > QWidget > QWidget {{ background: transparent; border: none; }}
 QScrollBar:vertical {{ background: transparent; width: 10px; margin: 4px; }}
-QScrollBar::handle:v
+QScrollBar::handle:vertical {{ background: {BORDER}; border-radius: 3px; min-height: 30px; }}
+QScrollBar::handle:vertical:hover {{ background: #594466; }}
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ height: 0; background: none; }}
+
+#topbar {{ background: {SURFACE}; border-bottom: 1px solid {BORDER}; }}
+#brand {{ font-size: 19px; font-weight: 700; color: {TEXT}; }}
+#crumb {{ font-size: 14px; color: {MUTED}; }}
+#updateBar {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3b2140, stop:1 #2a2244);
+              border-bottom: 1px solid {BORDER}; }}
+#h1 {{ font-size: 28px; font-weight: 700; }}
+#h2 {{ font-size: 17px; font-weight: 650; }}
+#muted {{ color: {MUTED}; font-size: 13px; }}
+#small {{ color: {MUTED}; font-size: 12px; }}
 #warn {{ color: {AMBER}; font-size: 12px; }}
 #ok {{ color: {GREEN}; font-size: 12px; }}
 
@@ -56,6 +68,7 @@ QScrollBar::handle:v
 #hero {{ border-radius: 18px; border: 1px solid {BORDER};
          background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b2140, stop:1 #2a2244); }}
 
+QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
               padding: 8px 16px; font-size: 13px; font-weight: 600; }}
 QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
 QPushButton:pressed {{ background: #2b2033; }}
@@ -111,7 +124,12 @@ def make_icon() -> QIcon:
     p.setBrush(QColor("white"))
     p.drawPath(heart)
     p.setBrush(QColor(255, 255, 255, 200))
- 
+    p.drawEllipse(QRectF(size * 0.70, size * 0.17, 22, 22))
+    p.drawEllipse(QRectF(size * 0.80, size * 0.30, 12, 12))
+    p.end()
+    return QIcon(pm)
+
+
 def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
     w = QLabel(text)
     if name:
@@ -120,6 +138,16 @@ def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
     return w
 
 
+def button(text: str, name: str = "", on_click=None, tip: str = "") -> QPushButton:
+    b = QPushButton(text)
+    if name:
+        b.setObjectName(name)
+    b.setCursor(Qt.CursorShape.PointingHandCursor)
+    if on_click:
+        b.clicked.connect(on_click)
+    if tip:
+        b.setToolTip(tip)
+    return b
 
 
 def shadow(w: QWidget, blur: int = 30, alpha: int = 90) -> None:
@@ -156,7 +184,32 @@ class Toggle(QAbstractButton):
         self._anim.setEasingCurve(QEasingCurve.Type.OutCubic)
         self.toggled.connect(self._animate)
 
-    
+    def _animate(self, on: bool) -> None:
+        self._anim.stop()
+        self._anim.setEndValue(1.0 if on else 0.0)
+        self._anim.start()
+
+    def set_quiet(self, on: bool) -> None:
+        self.blockSignals(True)
+        self.setChecked(on)
+        self.blockSignals(False)
+        self._offset = 1.0 if on else 0.0
+        self.update()
+
+    @pyqtProperty(float)
+    def offset(self) -> float:
+        return self._offset
+
+    @offset.setter
+    def offset(self, v: float) -> None:
+        self._offset = v
+        self.update()
+
+    def sizeHint(self) -> QSize:
+        return QSize(46, 26)
+
+    def paintEvent(self, _e) -> None:
+        p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         off, on = QColor("#4a3a55"), QColor(PINK)
         t = self._offset
