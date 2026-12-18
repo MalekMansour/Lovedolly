@@ -56,7 +56,6 @@ QScrollBar::handle:v
 #hero {{ border-radius: 18px; border: 1px solid {BORDER};
          background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b2140, stop:1 #2a2244); }}
 
-QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
               padding: 8px 16px; font-size: 13px; font-weight: 600; }}
 QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
 QPushButton:pressed {{ background: #2b2033; }}
