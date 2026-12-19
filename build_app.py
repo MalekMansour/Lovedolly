@@ -35,11 +35,6 @@ LOCAL = Path(os.environ.get("LOCALAPPDATA", Path.home()))
 INSTALL_DIR = LOCAL / "Programs" / APP_NAME
 
 
-def build_cheats_mod() -> None:
-    """Builds Lovedolly's own SMAPI mods (cheats + partner); each deploys into resources/."""
-    for project in (CHEATS_PROJECT, HERE.parent / "StardewPartnerMod"):
-        subprocess.run(["dotnet", "build", "-c", "Release", "--nologo", "-v", "q"], check=True, cwd=project)
-
 
 def make_ico() -> None:
     from PyQt6.QtWidgets import QApplication
