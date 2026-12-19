@@ -78,17 +78,6 @@ def build_setup(app: Path, notes: str = "") -> Path:
         "--distpath", str(DIST), "--workpath", str(BUILD / "pyi-setup"), "--specpath", str(BUILD),
         "--add-data", f"{app}{os.pathsep}app",
         "--add-data", f"{ICON}{os.pathsep}.",
-        "--exclude-module", "PyQt6", "--exclude-module", "PIL",
-        str(HERE / "setup_main.py"),
-    ]
-    subprocess.run(cmd, check=True, cwd=HERE)
-    out = DIST / f"{APP_NAME}-Setup.exe"
-    sys.path.insert(0, str(HERE))
-    from updater import make_trailer
-    data = out.read_bytes()
-    out.write_bytes(data + make_trailer(data, current_version(), notes))
-    return out
-
 
 
 if __name__ == "__main__":
