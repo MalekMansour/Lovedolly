@@ -13,7 +13,7 @@ Profiles + mods: %LOCALAPPDATA%\\Lovedolly
 lovedolly:// links get registered the first time the installed app starts.
 """
 
-from __future__ import annotations
+
 
 import hashlib
 import json
