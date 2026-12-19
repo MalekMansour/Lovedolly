@@ -91,14 +91,6 @@ def build_setup(app: Path, notes: str = "") -> Path:
 
 
 
-
-def write_update_feed() -> None:
-    """Bakes the update link into the app, so installed copies know where to look."""
-    (HERE / "resources" / "update.json").write_text(
-        json.dumps({"feed": publish_config()["update_link"]}, indent=2), encoding="utf-8")
-
-
-
 if __name__ == "__main__":
     publishing = "--publish" in sys.argv
     notes = sys.argv[sys.argv.index("--notes") + 1] if "--notes" in sys.argv else ""
