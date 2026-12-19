@@ -95,15 +95,6 @@ def build_setup(app: Path, notes: str = "") -> Path:
 PUBLISH_CONFIG = HERE.parent / "publish.json"
 
 
-def publish_config() -> dict:
-    try:
-        cfg = json.loads(PUBLISH_CONFIG.read_text("utf-8"))
-    except (OSError, ValueError):
-        cfg = {}
-    cfg = {"update_link": cfg.get("update_link") or cfg.get("setup_link") or cfg.get("feed_link") or ""}
-    PUBLISH_CONFIG.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-    return cfg
-
 
 def write_update_feed() -> None:
     """Bakes the update link into the app, so installed copies know where to look."""
