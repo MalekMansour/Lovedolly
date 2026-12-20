@@ -167,22 +167,6 @@ def clear_layout(layout) -> None:
             clear_layout(item.layout())
 
 
-# ----------------------------------------------------------------- widgets
-
-class Toggle(QAbstractButton):
-    """An animated on/off switch."""
-
-    def __init__(self, checked: bool = False, parent=None) -> None:
-        super().__init__(parent)
-        self.setCheckable(True)
-        self.setChecked(checked)
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setFixedSize(46, 26)
-        self._offset = 1.0 if checked else 0.0
-        self._anim = QPropertyAnimation(self, b"offset", self)
-        self._anim.setDuration(160)
-        self._anim.setEasingCurve(QEasingCurve.Type.OutCubic)
-        self.toggled.connect(self._animate)
 
     def _animate(self, on: bool) -> None:
         self._anim.stop()
