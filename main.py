@@ -223,19 +223,6 @@ class Toggle(QAbstractButton):
         p.setBrush(QColor("white"))
         p.drawEllipse(QRectF(3 + 20 * t, 3, 20, 20))
 
-
-class Toast(QLabel):
-    def __init__(self, parent: QWidget) -> None:
-        super().__init__(parent)
-        self.setStyleSheet(f"background: {CARD_HOVER}; border: 1px solid #5a4268; border-radius: 12px;"
-                           f"padding: 10px 18px; font-size: 13px; font-weight: 600;")
-        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        self._fx = QGraphicsOpacityEffect(self)
-        self.setGraphicsEffect(self._fx)
-        self._anim = QPropertyAnimation(self._fx, b"opacity", self)
-        self._timer = QTimer(self, singleShot=True, timeout=self._fade)
-        self.hide()
-
     def show_text(self, text: str, ms: int = 2600) -> None:
         self.setText(text)
         self.adjustSize()
