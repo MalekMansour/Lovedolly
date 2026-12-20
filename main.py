@@ -925,6 +925,11 @@ class ProfilePage(QWidget):
         else:
             self.win.install_loader(self.profile.game)
 
+    def show_tab(self, i: int) -> None:
+        self.stack.setCurrentIndex(i)
+        self.tab_mods.setChecked(i == 0)
+        self.tab_cheats.setChecked(i == 1)
+        self.tab_partner.setChecked(i == 2)
 
     # ------------------------------------------------ partner tab
     def _build_partner(self) -> QWidget:
