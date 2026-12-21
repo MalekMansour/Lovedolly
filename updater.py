@@ -89,17 +89,6 @@ def read_trailer(tail: bytes) -> dict | None:
     return info if isinstance(info, dict) and info.get("version") and info.get("sha256") else None
 
 
-def check(feed: str | None = None) -> dict | None:
-    """Returns the update info if a newer Lovedolly is published, otherwise None."""
-    feed = feed if feed is not None else feed_url()
-    if not feed:
-        return None
-    if urlparse(feed).path.lower().endswith(".json"):
-        with _get(feed) as r:
-            info = json.loads(r.read().decode("utf-8-sig"))
-        if not isinstance(info, dict) or not info.get("url") or not info.get("sha256"):
-            return None
-
 
 
 def download(info: dict, progress=None) -> Path:
