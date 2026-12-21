@@ -116,10 +116,6 @@ def download(info: dict, progress=None) -> Path:
     return dest
 
 
-def apply(setup: Path) -> None:
-    """Starts the downloaded setup in update mode. The caller should quit right after."""
-    flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-    subprocess.Popen([str(setup), "--update"], cwd=str(setup.parent), creationflags=flags, close_fds=True)
 
 
 def cleanup() -> None:
