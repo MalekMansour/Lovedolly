@@ -1,4 +1,16 @@
+"""
+Self-updates for Lovedolly.
 
+The installed app knows one link (resources/update.json -> "feed"): the shared Lovedolly-Setup.exe itself.
+Every setup ends with a 512-byte trailer (added by build_app.py) holding its version, size and sha256, so
+checking only reads those last 512 bytes, and publishing an update = uploading the new setup over the old one.
+(A version.json link also works: {"version", "url", "sha256", "size", "notes"}.)
+When that version is newer, the app offers an Update button. It downloads the setup, checks its
+sha256 (a half-synced or broken file is ignored until it's complete), then runs it with --update,
+which installs over the old copy and reopens Lovedolly. Profiles and mods are never touched.
+
+OneDrive and Dropbox share links are turned into direct-download links automatically.
+"""
 
 from __future__ import annotations
 
