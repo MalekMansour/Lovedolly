@@ -26,8 +26,6 @@ from urllib.parse import urlparse, urlencode, parse_qsl, urlunparse
 import core
 from setup_core import VERSION
 
-UA = {"User-Agent": f"Lovedolly/{VERSION}"}
-
 
 def feed_url() -> str:
     try:
