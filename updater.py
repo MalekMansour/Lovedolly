@@ -26,6 +26,8 @@ from urllib.parse import urlparse, urlencode, parse_qsl, urlunparse
 import core
 from setup_core import VERSION
 
+UA = {"User-Agent": f"Lovedolly/{VERSION}"}
+
 
 def feed_url() -> str:
     try:
@@ -89,6 +91,27 @@ def read_trailer(tail: bytes) -> dict | None:
     return info if isinstance(info, dict) and info.get("version") and info.get("sha256") else None
 
 
+def check(feed: str | None = None) -> dict | None:
+    """Returns the update info if a newer Lovedolly is published, otherwise None."""
+    feed = feed if feed is not None else feed_url()
+    if not feed:
+        return None
+    if urlparse(feed).path.lower().endswith(".json"):
+        with _get(feed) as r:
+            info = json.loads(r.read().decode("utf-8-sig"))
+        if not isinstance(info, dict) or not info.get("url") or not info.get("sha256"):
+            return None
+    else:
+        # only the last 512 bytes of the shared setup
+        req = urllib.request.Request(direct_url(feed), headers=dict(UA, Range=f"bytes=-{TRAILER_SIZE}"))
+        with urllib.request.urlopen(req, timeout=20) as r:
+            if r.status != 206:   # the host ignored the range: don't pull 70+ MB just to check
+                return None
+            info = read_trailer(r.read(TRAILER_SIZE * 2))
+        if not info:
+            return None
+        info["url"] = feed
+    return info if newer(str(info.get("version", "0"))) else None
 
 
 def download(info: dict, progress=None) -> Path:
@@ -116,6 +139,10 @@ def download(info: dict, progress=None) -> Path:
     return dest
 
 
+def apply(setup: Path) -> None:
+    """Starts the downloaded setup in update mode. The caller should quit right after."""
+    flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    subprocess.Popen([str(setup), "--update"], cwd=str(setup.parent), creationflags=flags, close_fds=True)
 
 
 def cleanup() -> None:
