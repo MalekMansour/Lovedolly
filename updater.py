@@ -99,17 +99,7 @@ def check(feed: str | None = None) -> dict | None:
             info = json.loads(r.read().decode("utf-8-sig"))
         if not isinstance(info, dict) or not info.get("url") or not info.get("sha256"):
             return None
-    else:
-        # only the last 512 bytes of the shared setup
-        req = urllib.request.Request(direct_url(feed), headers=dict(UA, Range=f"bytes=-{TRAILER_SIZE}"))
-        with urllib.request.urlopen(req, timeout=20) as r:
-            if r.status != 206:   # the host ignored the range: don't pull 70+ MB just to check
-                return None
-            info = read_trailer(r.read(TRAILER_SIZE * 2))
-        if not info:
-            return None
-        info["url"] = feed
-    return info if newer(str(info.get("version", "0"))) else None
+
 
 
 def download(info: dict, progress=None) -> Path:
