@@ -45,15 +45,6 @@ QScrollBar::handle:vertical {{ background: {BORDER}; border-radius: 3px; min-hei
 QScrollBar::handle:vertical:hover {{ background: #594466; }}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ height: 0; background: none; }}
 
-\
-
-
-QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
-              padding: 8px 16px; font-size: 13px; font-weight: 600; }}
-QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
-QPushButton:pressed {{ background: #2b2033; }}
-QPushButton:disabled {{ color: #6f5f72; background: #241b2b; }}
-QPushButton#primary {{ border: none; color: #2a0f1d;
     background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {PINK}, stop:1 {LILAC}); }}
 QPushButton#primary:hover {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff92c0, stop:1 #c9a8ff); }}
 QPushButton#primary:disabled {{ background: #4a3a55; color: #8e7d93; }}
