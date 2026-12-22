@@ -45,17 +45,7 @@ QScrollBar::handle:vertical {{ background: {BORDER}; border-radius: 3px; min-hei
 QScrollBar::handle:vertical:hover {{ background: #594466; }}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ height: 0; background: none; }}
 
-#topbar {{ background: {SURFACE}; border-bottom: 1px solid {BORDER}; }}
-#brand {{ font-size: 19px; font-weight: 700; color: {TEXT}; }}
-#crumb {{ font-size: 14px; color: {MUTED}; }}
-#updateBar {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3b2140, stop:1 #2a2244);
-              border-bottom: 1px solid {BORDER}; }}
-#h1 {{ font-size: 28px; font-weight: 700; }}
-#h2 {{ font-size: 17px; font-weight: 650; }}
-#muted {{ color: {MUTED}; font-size: 13px; }}
-#small {{ color: {MUTED}; font-size: 12px; }}
-#warn {{ color: {AMBER}; font-size: 12px; }}
-#ok {{ color: {GREEN}; font-size: 12px; }}
+\
 
 #card {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
 #card:hover {{ background: {CARD_HOVER}; border-color: #5a4268; }}
