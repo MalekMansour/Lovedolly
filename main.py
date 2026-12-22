@@ -82,13 +82,6 @@ QSlider::sub-page:horizontal {{ background: qlineargradient(x1:0, y1:0, x2:1, y2
 QSlider::handle:horizontal {{ background: white; width: 18px; height: 18px; margin: -6px 0; border-radius: 9px; }}
 """
 
-
-def make_icon() -> QIcon:
-    """Pink-to-lilac rounded square with a white heart."""
-    size = 256
-    pm = QPixmap(size, size)
-    pm.fill(Qt.GlobalColor.transparent)
-    p = QPainter(pm)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
     g = QLinearGradient(0, 0, size, size)
     g.setColorAt(0, QColor(PINK))
