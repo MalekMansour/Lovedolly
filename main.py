@@ -45,6 +45,35 @@ QScrollBar::handle:vertical {{ background: {BORDER}; border-radius: 3px; min-hei
 QScrollBar::handle:vertical:hover {{ background: #594466; }}
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {{ height: 0; background: none; }}
 
+#topbar {{ background: {SURFACE}; border-bottom: 1px solid {BORDER}; }}
+#brand {{ font-size: 19px; font-weight: 700; color: {TEXT}; }}
+#crumb {{ font-size: 14px; color: {MUTED}; }}
+#updateBar {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3b2140, stop:1 #2a2244);
+              border-bottom: 1px solid {BORDER}; }}
+#h1 {{ font-size: 28px; font-weight: 700; }}
+#h2 {{ font-size: 17px; font-weight: 650; }}
+#muted {{ color: {MUTED}; font-size: 13px; }}
+#small {{ color: {MUTED}; font-size: 12px; }}
+#warn {{ color: {AMBER}; font-size: 12px; }}
+#ok {{ color: {GREEN}; font-size: 12px; }}
+
+#card {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
+#card:hover {{ background: {CARD_HOVER}; border-color: #5a4268; }}
+#panel {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 16px; }}
+#row {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 12px; }}
+#row[off="true"] {{ background: #231a2a; }}
+#missingBox {{ background: #2e2420; border: 1px solid #6b5332; border-radius: 14px; }}
+#ghostCard {{ background: transparent; border: 2px dashed {BORDER}; border-radius: 16px; }}
+#ghostCard:hover {{ border-color: {PINK}; }}
+#hero {{ border-radius: 18px; border: 1px solid {BORDER};
+         background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b2140, stop:1 #2a2244); }}
+
+QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
+              padding: 8px 16px; font-size: 13px; font-weight: 600; }}
+QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
+QPushButton:pressed {{ background: #2b2033; }}
+QPushButton:disabled {{ color: #6f5f72; background: #241b2b; }}
+QPushButton#primary {{ border: none; color: #2a0f1d;
     background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {PINK}, stop:1 {LILAC}); }}
 QPushButton#primary:hover {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff92c0, stop:1 #c9a8ff); }}
 QPushButton#primary:disabled {{ background: #4a3a55; color: #8e7d93; }}
@@ -73,6 +102,13 @@ QSlider::sub-page:horizontal {{ background: qlineargradient(x1:0, y1:0, x2:1, y2
 QSlider::handle:horizontal {{ background: white; width: 18px; height: 18px; margin: -6px 0; border-radius: 9px; }}
 """
 
+
+def make_icon() -> QIcon:
+    """Pink-to-lilac rounded square with a white heart."""
+    size = 256
+    pm = QPixmap(size, size)
+    pm.fill(Qt.GlobalColor.transparent)
+    p = QPainter(pm)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
     g = QLinearGradient(0, 0, size, size)
     g.setColorAt(0, QColor(PINK))
