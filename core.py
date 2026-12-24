@@ -15,7 +15,7 @@ so the game's own Mods folder is never touched.
 
 from __future__ import annotations
 
-import base64 stardew
+import base64
 import json
 import os
 import re
@@ -101,10 +101,50 @@ def write_json(path: Path, data) -> None:
     os.replace(tmp, path)
 
 
+# ----------------------------------------------------------------- games
 
+@dataclass
+class CheatDef:
+    key: str
+    label: str
+    desc: str
+    kind: str = "toggle"          # "toggle" or "minutes"
+    default: float | bool = False
+    minimum: int = 0
     maximum: int = 0
 
-stays full, so you never pass out from exhaustion."),
+
+@dataclass
+class GameDef:
+    id: str
+    name: str
+    steam_folder: str
+    game_exe: str
+    loader_exe: str
+    loader_name: str
+    loader_url: str
+    cheats_resource: str
+    partner_resource: str = ""
+    poster: str = ""
+    cheats: list[CheatDef] = field(default_factory=list)
+
+    def cheat_defaults(self) -> dict:
+        return {c.key: c.default for c in self.cheats}
+
+
+STARDEW = GameDef(
+    id="stardew",
+    name="Stardew Valley",
+    steam_folder="Stardew Valley",
+    game_exe="Stardew Valley.exe",
+    loader_exe="StardewModdingAPI.exe",
+    loader_name="SMAPI",
+    loader_url="https://smapi.io/",
+    cheats_resource="stardew_cheats",
+    partner_resource="stardew_partner",
+    poster="stardew_poster.jpg",
+    cheats=[
+        CheatDef("InfiniteEnergy", "Infinite Energy", "Your energy bar stays full, so you never pass out from exhaustion."),
         CheatDef("InfiniteHealth", "Infinite Health", "Your health refills instantly, so monsters can't knock you out."),
         CheatDef("DayLengthMinutes", "Day length", "How many real minutes one full day (6am to 2am) lasts.",
                  kind="minutes", default=14, minimum=3, maximum=60),
