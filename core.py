@@ -113,24 +113,7 @@ class CheatDef:
     minimum: int = 0
     maximum: int = 0
 
-
-@dataclass
-class GameDef:
-    id: str
-    name: str
-    steam_folder: str
-    game_exe: str
-    loader_exe: str
-    loader_name: str
-    loader_url: str
-    cheats_resource: str
-    partner_resource: str = ""
-    poster: str = ""
-    cheats: list[CheatDef] = field(default_factory=list)
-
-    def cheat_defaults(self) -> dict:
-        return {c.key: c.default for c in self.cheats}
-
+STARDEW VALLEY
 
 STARDEW = GameDef(
     id="stardew",
