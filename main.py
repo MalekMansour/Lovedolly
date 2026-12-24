@@ -20,8 +20,6 @@ from PyQt6.QtWidgets import (QAbstractButton, QApplication, QDialog, QFileDialog
 import core
 import updater
 
-# ----------------------------------------------------------------- look
-
 BG = "#17111c"
 SURFACE = "#201726"
 CARD = "#2a1f33"
