@@ -15,7 +15,7 @@ so the game's own Mods folder is never touched.
 
 from __future__ import annotations
 
-import base64
+import base64 stardew
 import json
 import os
 import re
