@@ -104,21 +104,7 @@ def write_json(path: Path, data) -> None:
 
     maximum: int = 0
 
-STARDEW VALLEY
-
-STARDEW = GameDef(
-    id="stardew",
-    name="Stardew Valley",
-    steam_folder="Stardew Valley",
-    game_exe="Stardew Valley.exe",
-    loader_exe="StardewModdingAPI.exe",
-    loader_name="SMAPI",
-    loader_url="https://smapi.io/",
-    cheats_resource="stardew_cheats",
-    partner_resource="stardew_partner",
-    poster="stardew_poster.jpg",
-    cheats=[
-        CheatDef("InfiniteEnergy", "Infinite Energy", "Your energy bar stays full, so you never pass out from exhaustion."),
+stays full, so you never pass out from exhaustion."),
         CheatDef("InfiniteHealth", "Infinite Health", "Your health refills instantly, so monsters can't knock you out."),
         CheatDef("DayLengthMinutes", "Day length", "How many real minutes one full day (6am to 2am) lasts.",
                  kind="minutes", default=14, minimum=3, maximum=60),
