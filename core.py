@@ -54,6 +54,17 @@ def data_dir() -> Path:
 
 # ----------------------------------------------------------------- lenient JSON
 
+def loads_lenient(text: str):
+    """Parse JSON that may have a BOM, // or /* */ comments and trailing commas (common in mod manifests)."""
+    text = text.lstrip("\ufeff")
+    out, i, n = [], 0, len(text)
+    in_str = False
+    while i < n:
+        c = text[i]
+        if in_str:
+            out.append(c)
+            if c == "\\" and i + 1 < n:
+                out.append(text[i + 1])
                 i += 2
                 continue
             if c == '"':
