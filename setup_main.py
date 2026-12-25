@@ -79,13 +79,6 @@ class Setup(tk.Tk):
     def progress(self, fraction: float, text: str) -> None:
         self.after(0, lambda: (self.bar.configure(value=fraction), self.status.configure(text=text)))
 
-    def work(self) -> None:
-        try:
-            self.exe = setup_core.install(payload(), self.progress)
-        except Exception as e:  # show it instead of dying silently
-            self.after(0, lambda: self.failed(e))
-            return
-        self.after(0, self.finished)
 
     def failed(self, e: Exception) -> None:
         self.bar.pack_forget()
