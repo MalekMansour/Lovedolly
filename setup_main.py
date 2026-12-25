@@ -87,7 +87,12 @@ class Setup(tk.Tk):
             return
         self.after(0, self.finished)
 
-  
+    def failed(self, e: Exception) -> None:
+        self.bar.pack_forget()
+        self.status.configure(text=f"Install failed:\n{e}", fg=PINK)
+        self.button.configure(text="Try again", command=self.start)
+        self.button.pack(pady=(4, 0))
+
     def finished(self) -> None:
         if self.update_mode:
             self.status.configure(text="Updated. Opening Lovedolly...")
