@@ -110,7 +110,7 @@ class Setup(tk.Tk):
 
 
 if __name__ == "__main__":
-    if "--silent" in sys.argv:  # install with no window
+    if "--silent" in sys.argv:  
         setup_core.install(payload())
     else:
         Setup(update_mode="--update" in sys.argv).mainloop()
