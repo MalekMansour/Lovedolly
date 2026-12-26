@@ -164,9 +164,6 @@ def clear_layout(layout) -> None:
         elif item.layout():
             clear_layout(item.layout())
 
-
-# ----------------------------------------------------------------- widgets
-
 class Toggle(QAbstractButton):
     """An animated on/off switch."""
 
