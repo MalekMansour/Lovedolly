@@ -28,7 +28,7 @@ def payload() -> Path:
 class Setup(tk.Tk):
     def __init__(self, update_mode: bool = False) -> None:
         self.update_mode = update_mode
-        try:  # sharp text on scaled displays instead of Windows' blurry stretching
+        try: 
             import ctypes
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except Exception:
