@@ -24,11 +24,6 @@ from pathlib import Path
 from urllib.parse import urlparse, urlencode, parse_qsl, urlunparse
 
 
-import core
-from setup_core import VERSION
-UA = {"User-Agent": f"Lovedolly/{VERSION}"}
-
-
 def feed_url() -> str:
     try:
         return str(json.loads((core.resource_dir() / "update.json").read_text("utf-8")).get("feed") or "")
