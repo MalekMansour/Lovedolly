@@ -124,7 +124,21 @@ def bump_version(new: str | None = None) -> str:
         parts = [int(p) for p in old.split(".")]
         parts[-1] += 1
         new = ".".join(map(str, parts))
-    src.write
+    src.write_text(text.replace(f'VERSION = "{old}"', f'VERSION = "{new}"', 1), encoding="utf-8")
+    return new
+
+
+if __name__ == "__main__":
+    publishing = "--publish" in sys.argv
+    notes = sys.argv[sys.argv.index("--notes") + 1] if "--notes" in sys.argv else ""
+    if publishing:
+        version = bump_version(sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else None)
+        print(f"Building Lovedolly {version}")
+    write_update_feed()
+    out = build()
+    print(f"\nBuilt: {out}")
+    setup_exe = build_setup(out, notes) if ("--setup" in sys.argv or publishing) else None
+    if setup_exe:
         shared = HERE.parent / setup_exe.name
         shutil.copy2(setup_exe, shared)
         print(f"Shareable installer: {shared}")
