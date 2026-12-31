@@ -69,7 +69,12 @@ def build() -> Path:
     subprocess.run(cmd, check=True, cwd=HERE)
     return DIST / APP_NAME
 
- -> Path:
+
+def current_version() -> str:
+    return re.search(r'^VERSION = "([^"]+)"', (HERE / "setup_core.py").read_text("utf-8"), re.M).group(1)
+
+
+def build_setup(app: Path, notes: str = "") -> Path:
     """Packs the built app into one shareable file: dist/Lovedolly-Setup.exe, stamped with its version
     on the end so installed copies can see it's newer by reading just the last 512 bytes."""
     cmd = [
