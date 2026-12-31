@@ -94,9 +94,6 @@ def build_setup(app: Path, notes: str = "") -> Path:
     out.write_bytes(data + make_trailer(data, current_version(), notes))
     return out
 
-
-# The shared copy of Lovedolly-Setup.exe that installed apps check for updates (a Dropbox or OneDrive link,
-# or a version.json link). Kept in ModManager\publish.json and baked into every build.
 PUBLISH_CONFIG = HERE.parent / "publish.json"
 
 
