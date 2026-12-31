@@ -45,7 +45,7 @@ def make_ico() -> None:
     from PyQt6.QtWidgets import QApplication
     sys.path.insert(0, str(HERE))
     app = QApplication.instance() or QApplication([])
-    import main  # noqa: E402  (draws the same icon the window uses)
+    import main  
     BUILD.mkdir(exist_ok=True)
     png = BUILD / "app.png"
     main.make_icon().pixmap(256, 256).save(str(png))
@@ -69,12 +69,7 @@ def build() -> Path:
     subprocess.run(cmd, check=True, cwd=HERE)
     return DIST / APP_NAME
 
-
-def current_version() -> str:
-    return re.search(r'^VERSION = "([^"]+)"', (HERE / "setup_core.py").read_text("utf-8"), re.M).group(1)
-
-
-def build_setup(app: Path, notes: str = "") -> Path:
+ -> Path:
     """Packs the built app into one shareable file: dist/Lovedolly-Setup.exe, stamped with its version
     on the end so installed copies can see it's newer by reading just the last 512 bytes."""
     cmd = [
