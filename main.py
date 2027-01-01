@@ -408,31 +408,7 @@ class GamesPage(QWidget):
         return card
 
 
-class ProfilesPage(QWidget):
-    def __init__(self, win: "MainWindow") -> None:
-        super().__init__()
-        self.win = win
-        self.game: core.GameDef | None = None
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(40, 34, 40, 20)
-        head = QHBoxLayout()
-        col = QVBoxLayout()
-        col.setSpacing(4)
-        self.title = label("", "h1")
-        col.addWidget(self.title)
-        col.addWidget(label("Each profile has its own mods and cheats. Make as many as you want.", "muted"))
-        head.addLayout(col)
-        head.addStretch(1)
-        head.addWidget(button("Import link", "", lambda: self.win.import_dialog(),
-                              "Paste a profile link someone shared with you"))
-        head.addWidget(button("New profile", "primary", self.new_profile))
-        outer.addLayout(head)
-        outer.addSpacing(18)
-        inner = QWidget()
-        self.grid = QGridLayout(inner)
-        self.grid.setSpacing(18)
-        self.grid.setContentsMargins(0, 0, 8, 20)
-        outer.addWidget(scroller(inner), 1)
+
 
     def show_game(self, game: core.GameDef) -> None:
         self.game = game
