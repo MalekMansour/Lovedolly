@@ -128,13 +128,6 @@ def make_icon() -> QIcon:
     return QIcon(pm)
 
 
-def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
-    w = QLabel(text)
-    if name:
-        w.setObjectName(name)
-    w.setWordWrap(wrap)
-    return w
-
 
 def button(text: str, name: str = "", on_click=None, tip: str = "") -> QPushButton:
     b = QPushButton(text)
