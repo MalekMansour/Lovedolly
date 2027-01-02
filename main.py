@@ -20,19 +20,6 @@ from PyQt6.QtWidgets import (QAbstractButton, QApplication, QDialog, QFileDialog
 import core
 import updater
 
-BG = "#17111c"
-SURFACE = "#201726"
-CARD = "#2a1f33"
-CARD_HOVER = "#34273f"
-BORDER = "#3c2c47"
-PINK = "#ff79b0"
-PINK_DARK = "#e0609a"
-LILAC = "#b993ff"
-TEXT = "#f7eaf3"
-MUTED = "#a892a6"
-AMBER = "#ffc46b"
-GREEN = "#7ee0a8"
-
 STYLE = f"""
 * {{ font-family: 'Segoe UI'; color: {TEXT}; }}
 QMainWindow, #root {{ background: {BG}; }}
