@@ -75,18 +75,6 @@ QPushButton#link:hover {{ color: #ffa6cb; text-decoration: underline; }}
 
 QLineEdit, QPlainTextEdit {{ background: {SURFACE}; border: 1px solid {BORDER}; border-radius: 10px;
                              padding: 8px 12px; font-size: 13px; selection-background-color: {PINK_DARK}; }}
-QLineEdit:focus, QPlainTextEdit:focus {{ border-color: {PINK}; }}
-QMenu {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 10px; padding: 6px; }}
-QMenu::item {{ padding: 7px 18px; border-radius: 6px; }}
-QMenu::item:selected {{ background: {CARD_HOVER}; }}
-QMenu::separator {{ height: 1px; background: {BORDER}; margin: 4px 8px; }}
-QDialog, QMessageBox, QInputDialog {{ background: {SURFACE}; }}
-QSlider::groove:horizontal {{ height: 6px; background: #4a3a55; border-radius: 3px; }}
-QSlider::sub-page:horizontal {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {PINK}, stop:1 {LILAC});
-                                border-radius: 3px; }}
-QSlider::handle:horizontal {{ background: white; width: 18px; height: 18px; margin: -6px 0; border-radius: 9px; }}
-"""
-
 
 def make_icon() -> QIcon:
     """Pink-to-lilac rounded square with a white heart."""
