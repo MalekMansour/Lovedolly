@@ -51,27 +51,6 @@ QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::su
 #ghostCard {{ background: transparent; border: 2px dashed {BORDER}; border-radius: 16px; }}
 #ghostCard:hover {{ border-color: {PINK}; }}
 #hero {{ border-radius: 18px; border: 1px solid {BORDER};
-         background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b2140, stop:1 #2a2244); }}
-
-QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
-              padding: 8px 16px; font-size: 13px; font-weight: 600; }}
-QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
-QPushButton:pressed {{ background: #2b2033; }}
-QPushButton:disabled {{ color: #6f5f72; background: #241b2b; }}
-QPushButton#primary {{ border: none; color: #2a0f1d;
-    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {PINK}, stop:1 {LILAC}); }}
-QPushButton#primary:hover {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff92c0, stop:1 #c9a8ff); }}
-QPushButton#primary:disabled {{ background: #4a3a55; color: #8e7d93; }}
-QPushButton#flat {{ background: transparent; border: none; color: {MUTED}; padding: 6px 10px; }}
-QPushButton#flat:hover {{ color: {TEXT}; background: {CARD_HOVER}; }}
-QPushButton#tab {{ background: transparent; border: none; border-radius: 10px; padding: 8px 18px;
-                   color: {MUTED}; font-size: 14px; }}
-QPushButton#tab:checked {{ background: {CARD_HOVER}; color: {TEXT}; }}
-QPushButton#posterBtn {{ background: rgba(23,17,28,150); border: 1px solid rgba(255,255,255,40);
-                         border-radius: 10px; padding: 4px 9px; font-size: 14px; }}
-QPushButton#posterBtn:hover {{ background: rgba(23,17,28,220); border-color: {PINK}; }}
-QPushButton#link {{ background: transparent; border: none; color: {PINK}; padding: 2px 4px; font-size: 12px; }}
-QPushButton#link:hover {{ color: #ffa6cb; text-decoration: underline; }}
 
 QLineEdit, QPlainTextEdit {{ background: {SURFACE}; border: 1px solid {BORDER}; border-radius: 10px;
                              padding: 8px 12px; font-size: 13px; selection-background-color: {PINK_DARK}; }}
