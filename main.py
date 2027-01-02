@@ -20,6 +20,19 @@ from PyQt6.QtWidgets import (QAbstractButton, QApplication, QDialog, QFileDialog
 import core
 import updater
 
+BG = "#17111c"
+SURFACE = "#201726"
+CARD = "#2a1f33"
+CARD_HOVER = "#34273f"
+BORDER = "#3c2c47"
+PINK = "#ff79b0"
+PINK_DARK = "#e0609a"
+LILAC = "#b993ff"
+TEXT = "#f7eaf3"
+MUTED = "#a892a6"
+AMBER = "#ffc46b"
+GREEN = "#7ee0a8"
+
 STYLE = f"""
 * {{ font-family: 'Segoe UI'; color: {TEXT}; }}
 QMainWindow, #root {{ background: {BG}; }}
@@ -51,9 +64,42 @@ QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::su
 #ghostCard {{ background: transparent; border: 2px dashed {BORDER}; border-radius: 16px; }}
 #ghostCard:hover {{ border-color: {PINK}; }}
 #hero {{ border-radius: 18px; border: 1px solid {BORDER};
+         background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b2140, stop:1 #2a2244); }}
+
+QPushButton {{ background: {CARD_HOVER}; border: 1px solid {BORDER}; border-radius: 10px;
+              padding: 8px 16px; font-size: 13px; font-weight: 600; }}
+QPushButton:hover {{ background: #3e2f4b; border-color: #5a4268; }}
+QPushButton:pressed {{ background: #2b2033; }}
+QPushButton:disabled {{ color: #6f5f72; background: #241b2b; }}
+QPushButton#primary {{ border: none; color: #2a0f1d;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {PINK}, stop:1 {LILAC}); }}
+QPushButton#primary:hover {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ff92c0, stop:1 #c9a8ff); }}
+QPushButton#primary:disabled {{ background: #4a3a55; color: #8e7d93; }}
+QPushButton#flat {{ background: transparent; border: none; color: {MUTED}; padding: 6px 10px; }}
+QPushButton#flat:hover {{ color: {TEXT}; background: {CARD_HOVER}; }}
+QPushButton#tab {{ background: transparent; border: none; border-radius: 10px; padding: 8px 18px;
+                   color: {MUTED}; font-size: 14px; }}
+QPushButton#tab:checked {{ background: {CARD_HOVER}; color: {TEXT}; }}
+QPushButton#posterBtn {{ background: rgba(23,17,28,150); border: 1px solid rgba(255,255,255,40);
+                         border-radius: 10px; padding: 4px 9px; font-size: 14px; }}
+QPushButton#posterBtn:hover {{ background: rgba(23,17,28,220); border-color: {PINK}; }}
+QPushButton#link {{ background: transparent; border: none; color: {PINK}; padding: 2px 4px; font-size: 12px; }}
+QPushButton#link:hover {{ color: #ffa6cb; text-decoration: underline; }}
 
 QLineEdit, QPlainTextEdit {{ background: {SURFACE}; border: 1px solid {BORDER}; border-radius: 10px;
                              padding: 8px 12px; font-size: 13px; selection-background-color: {PINK_DARK}; }}
+QLineEdit:focus, QPlainTextEdit:focus {{ border-color: {PINK}; }}
+QMenu {{ background: {CARD}; border: 1px solid {BORDER}; border-radius: 10px; padding: 6px; }}
+QMenu::item {{ padding: 7px 18px; border-radius: 6px; }}
+QMenu::item:selected {{ background: {CARD_HOVER}; }}
+QMenu::separator {{ height: 1px; background: {BORDER}; margin: 4px 8px; }}
+QDialog, QMessageBox, QInputDialog {{ background: {SURFACE}; }}
+QSlider::groove:horizontal {{ height: 6px; background: #4a3a55; border-radius: 3px; }}
+QSlider::sub-page:horizontal {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {PINK}, stop:1 {LILAC});
+                                border-radius: 3px; }}
+QSlider::handle:horizontal {{ background: white; width: 18px; height: 18px; margin: -6px 0; border-radius: 9px; }}
+"""
+
 
 def make_icon() -> QIcon:
     """Pink-to-lilac rounded square with a white heart."""
@@ -93,6 +139,22 @@ def label(text: str, name: str = "", wrap: bool = False) -> QLabel:
 def button(text: str, name: str = "", on_click=None, tip: str = "") -> QPushButton:
     b = QPushButton(text)
     if name:
+        b.setObjectName(name)
+    b.setCursor(Qt.CursorShape.PointingHandCursor)
+    if on_click:
+        b.clicked.connect(on_click)
+    if tip:
+        b.setToolTip(tip)
+    return b
+
+
+def shadow(w: QWidget, blur: int = 30, alpha: int = 90) -> None:
+    eff = QGraphicsDropShadowEffect(w)
+    eff.setBlurRadius(blur)
+    eff.setOffset(0, 6)
+    eff.setColor(QColor(0, 0, 0, alpha))
+    w.setGraphicsEffect(eff)
+
 
 def clear_layout(layout) -> None:
     while layout.count():
